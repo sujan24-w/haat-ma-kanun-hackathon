@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haat Ma Kanun</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Haat Ma Kanun Logo">
+      <h1>Haat Ma Kanun</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Lawyer</a></li>
+        <li><a href="#">Laws</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Left Section -->
+    <section class="description">
+      <h2>About Haat Ma Kanun</h2>
+      <p>
+        Haat Ma Kanun is a Right to Information portal for Nepal citizens. Users can submit queries 
+        about laws and get simplified answers or references to legal articles.
+      </p>
+      <p>
+        You can ask questions, attach relevant files, and quickly access information according to the 
+        Nepal constitution and laws.
+      </p>
+    </section>
+
+    <!-- Right Section -->
+    <section class="query-form">
+      <h2>Ask Your Query</h2>
+      <input type="text" id="query" placeholder="Enter your question here">
+      <input type="file" id="fileAttach">
+      <button id="searchBtn">Submit Query</button>
+
+      <ul id="results"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
