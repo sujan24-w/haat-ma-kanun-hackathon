@@ -45,6 +45,17 @@ const SAMPLE = [
     email: "prakash.thapa@example.com",
     image: "/placeholder.svg",
   },
+  {
+    id: "5",
+    name: "Adv. Aman Chhettri",
+    role: "Gen z Defense",
+    description:
+      "Focused defender with multiple high-profile acquittals and strong negotiation skills.",
+    rating: 4.7,
+    phone: "+977-980-000-4444",
+    email: "prakash.thapa@example.com",
+    image: "/placeholder.svg",
+  }
 ];
 
 function Stars({ value }) {
