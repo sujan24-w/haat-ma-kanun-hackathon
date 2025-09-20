@@ -11,7 +11,8 @@ router.post('/register', async (req, res) => {
   const {email, username, password, role } = req.body;
   console.log( req.body)
   try {
-    const existingUser = await User.findOne({ username });
+    const existingUser = await User.findOne({ email: email });
+    console.log("debug user", existingUser)
     if (existingUser) {return res.status(400).json({ error: "User already exists" });}
 
     const salt = await bcrypt.genSalt(10);
@@ -19,7 +20,7 @@ router.post('/register', async (req, res) => {
 
     const isApproved = role === 'lawyer' ? false : true;
     console.log( username,email,  hashedPassword, role, isApproved)
-    const newUser = new User({ username,email, password: hashedPassword, role, approved : isApproved });
+    const newUser = new User({  username,email, password: hashedPassword, role, approved : isApproved });
     await newUser.save();
 
      res.status(201).json({
