@@ -39,17 +39,20 @@ export default function Result({ question }) {
 
   return (
     <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">
-      <h2 className="text-lg font-semibold">Your Result</h2>
+  <h2 className="text-lg font-semibold">Your Result</h2>
 
-      {loading && <p>Processing your query...</p>}
-      {error && <p style={{ color: "red" }}>❌ {error}</p>}
+  {loading && <p>Processing your query...</p>}
+  {error && <p className="text-red-500">❌ {error}</p>}
 
-      {data && (
-        <div className="mt-2">
-          <p><strong>You asked:</strong> {question}</p>
-          <pre>{JSON.stringify(data, null, 2)}</pre>
-        </div>
-      )}
+  {data && (
+    <div className="mt-2">
+      <p><strong>You asked:</strong> {question}</p>
+      <p className="whitespace-pre-line break-words text-sm mt-2">
+        {data.answer}
+      </p>
     </div>
+  )}
+</div>
+
   );
 }

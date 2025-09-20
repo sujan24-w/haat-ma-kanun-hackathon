@@ -4,33 +4,45 @@ export default function Forum() {
   const faqItems = [
     {
       id: "item-1",
-      question: "How long does shipping take?",
+      question: "What is the Right to Information (RTI) in Nepal?",
       answer:
-        "Standard shipping takes 3-5 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery.",
+        "Under the Right to Information Act, 2064 (2007), every Nepali citizen has the right to access information held by public bodies. This ensures transparency, accountability, and empowers citizens to participate in governance.",
     },
     {
       id: "item-2",
-      question: "What payment methods do you accept?",
+      question: "What is the minimum legal age for marriage in Nepal?",
       answer:
-        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. For enterprise customers, we also offer invoicing options.",
+        "According to the Civil Code, the legal age for marriage in Nepal is 20 years for both men and women. Marriages below this age are considered child marriages and are punishable by law.",
     },
     {
       id: "item-3",
-      question: "Can I change or cancel my order?",
+      question: "Is abortion legal in Nepal?",
       answer:
-        "You can modify or cancel your order within 1 hour of placing it. After this window, please contact our customer support team who will assist you with any changes.",
+        "Yes, abortion is legal in Nepal under the Safe Motherhood and Reproductive Health Rights Act. Women can seek abortion up to 12 weeks of pregnancy on request, and up to 28 weeks in cases of rape, incest, or risk to the mother’s health.",
     },
     {
       id: "item-4",
-      question: "Do you ship internationally?",
+      question: "What are my rights if I am arrested by the police?",
       answer:
-        "Yes, we ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country's import regulations.",
+        "According to the Constitution of Nepal, a person arrested must be informed of the reason, presented before a judge within 24 hours, and has the right to consult a lawyer. Torture and inhuman treatment are strictly prohibited.",
     },
     {
       id: "item-5",
-      question: "What is your return policy?",
+      question: "Can Nepali citizens own property in their own name?",
       answer:
-        "We offer a 30-day return policy for most items. Products must be in original condition with tags attached. Some specialty items may have different return terms, which will be noted on the product page.",
+        "Yes, Nepali citizens have the right to own, acquire, and sell property. However, foreign nationals are restricted from owning land in Nepal unless special permission is granted by the government.",
+    },
+    {
+      id: "item-6",
+      question: "What is the punishment for domestic violence in Nepal?",
+      answer:
+        "The Domestic Violence (Offence and Punishment) Act, 2009 makes domestic violence a punishable crime. Offenders may face fines, imprisonment, or both, depending on the severity of the act.",
+    },
+    {
+      id: "item-7",
+      question: "Do women in Nepal have equal rights to inheritance?",
+      answer:
+        "Yes, the Constitution of Nepal guarantees equal inheritance rights to daughters and sons. Women can claim equal share of parental property as men.",
     },
   ];
 
@@ -41,31 +53,36 @@ export default function Forum() {
   };
 
   return (
-    <section className="py-16 md:py-24">
+    <section >
       <div className="mx-auto max-w-5xl px-4 md:px-6">
-        <div className="mx-auto max-w-xl text-center">
-          <h2 className="text-balance text-3xl font-bold md:text-4xl lg:text-5xl">
-            Frequently Asked Questions
+        {/* Full-width Title */}
+        <div className="w-full text-center">
+          <h2 className="text-3xl font-bold md:text-4xl lg:text-5xl">
+            Frequently Asked Questions on Nepali Laws
           </h2>
-          <p className="text-muted-foreground mt-4 text-balance">
-            Discover quick and comprehensive answers to common questions about
-            our platform, services, and features.
+          <p className="text-muted-foreground mt-4">
+            Find answers to some of the most common legal questions citizens
+            often ask in Nepal.
           </p>
         </div>
 
+        {/* FAQ List */}
         <div className="mx-auto mt-12 max-w-xl">
-          <div className="bg-card ring-muted w-full rounded-2xl border px-8 py-3 shadow-sm ring-4 dark:ring-0">
+          <div className="bg-card ring-muted w-full rounded-2xl border px-6 py-4 shadow-sm ring-4 dark:ring-0">
             {faqItems.map((item) => (
-              <div key={item.id} className="border-b border-dashed py-3">
+              <div key={item.id} className="border-b border-dashed py-3 last:border-none">
                 <button
                   className="flex w-full items-center justify-between text-left text-base font-medium cursor-pointer"
                   onClick={() => toggleItem(item.id)}
                 >
                   {item.question}
-                  <span className="ml-2">{openItem === item.id ? "−" : "+"}</span>
+                  <span className="ml-2 text-xl font-bold">
+                    {openItem === item.id ? "−" : "+"}
+                  </span>
                 </button>
+
                 {openItem === item.id && (
-                  <div className="mt-2 text-base text-gray-600 dark:text-gray-300">
+                  <div className="mt-3 rounded-lg bg-gray-900 px-4 py-3 text-base text-gray-100 dark:bg-gray-800 dark:text-gray-200 shadow-inner">
                     {item.answer}
                   </div>
                 )}
@@ -73,11 +90,16 @@ export default function Forum() {
             ))}
           </div>
 
-          <p className="text-muted-foreground mt-6 px-8">
-            Can't find what you're looking for? Contact our{" "}
+          <p className="text-muted-foreground mt-6 px-6 text-center">
+            Can't find what you're looking for? Contact a{" "}
             <a href="#" className="text-primary font-medium hover:underline">
-              customer support team
-            </a>
+              legal aid service
+            </a>{" "}
+            or visit the{" "}
+            <a href="#" className="text-primary font-medium hover:underline">
+              Nepal Law Commission
+            </a>{" "}
+            website.
           </p>
         </div>
       </div>
