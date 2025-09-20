@@ -14,7 +14,7 @@ export default function Result({ question }) {
         setError(null);
 
         // Replace with your API endpoint
-        const res = await fetch("http://192.168.5.6:8000/ask", {
+        const res = await fetch("http://192.168.1.59:8000/ask", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

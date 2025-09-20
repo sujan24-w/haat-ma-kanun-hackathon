@@ -1,9 +1,15 @@
-// backend/middleware/auth.js
 import jwt from 'jsonwebtoken';
 
 const authMiddleware = (req, res, next) => {
-  const token = req.header('Authorization')?.replace('Bearer ', '');
+  let token = req.headers.authorization?.replace('Bearer ', '');
+
+  // 2️⃣ Or from cookies (if you store token in cookies)
+  if (!token && req.cookies) {
+    token = req.cookies['Authorization']?.replace('Bearer ', '');
+  }
+
   console.log("Received token:", token);
+
   if (!token) return res.status(401).json({ message: 'No token, authorization denied' });
 
   try {
@@ -11,7 +17,7 @@ const authMiddleware = (req, res, next) => {
     req.user = decoded; // { id, role }
     next();
   } catch (err) {
-   return res.status(401).json({ message: 'Token is not valid' });
+    return res.status(401).json({ message: 'Token is not valid' });
   }
 };
 

@@ -19,6 +19,7 @@ const app = express();
 app.use(cors()); // Allow cross-origin requests (frontend on different port)
 app.use(express.json()); // Parse JSON requests
 
+console.log("mongo", process.env.MONGO_URI);
 // Routes
 app.use("/api/auth", authRoutes); // Registration & login
 app.use("/api/messages", messagesRouter); // Messages & comments

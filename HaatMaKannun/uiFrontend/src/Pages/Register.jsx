@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import api from "../utils/api";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Register() {
+  const { login } = useContext(AuthContext);
   const [username, setUsername] = useState("");
- const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("user");
   const [msg, setMsg] = useState("");
@@ -12,9 +14,12 @@ export default function Register() {
     e.preventDefault();
     try {
       const res = await api.post("/auth/register", { username, email, password, role });
+      console.log("Register response:", res.data);
+      login(res.data.user, res.data.token);
       setMsg(res.data.message);
     } catch (err) {
       setMsg(err.response?.data?.error || "Registration failed");
+      console.log(err)
     }
   };
 
