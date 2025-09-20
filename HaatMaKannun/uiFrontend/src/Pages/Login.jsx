@@ -11,8 +11,10 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post("/auth/login", { username, password });
-      loginUser(res.data);
+      const res = await api.post("/auth/login", { email, password });
+console.log("Login response:", res.data); 
+
+      loginUser(res.data.user,res.data.token);
       setMsg(`Welcome, ${res.data.username}`);
     } catch (err) {
       setMsg(err.response?.data?.msg || "Login failed");

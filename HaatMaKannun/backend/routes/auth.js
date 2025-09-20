@@ -9,15 +9,16 @@ const router = express.Router();
 // Register
 router.post('/register', async (req, res) => {
   const {email, username, password, role } = req.body;
-  console.log(email,username, password, role)
+  console.log( req.body)
   try {
     const existingUser = await User.findOne({ username });
-    if (existingUser) return res.status(400).json({ error: "User already exists" });
+    if (existingUser) {return res.status(400).json({ error: "User already exists" });}
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const isApproved = role === 'lawyer' ? false : true;
+    console.log( username,email,  hashedPassword, role, isApproved)
     const newUser = new User({ username,email, password: hashedPassword, role, approved : isApproved });
     await newUser.save();
 
@@ -26,7 +27,7 @@ router.post('/register', async (req, res) => {
       message: role === 'lawyer' ? "Registered. Waiting for admin approval" : "User registered successfully"
     });
   } catch (err) {
-    res.status(500).json({ error: "server error" });
+    res.status(500).json({ error: "server error", err });
   }
 });
 
