@@ -6,16 +6,17 @@ from pinecone import Pinecone, ServerlessSpec
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from dotenv import load_dotenv
 
-# Load environment variables
+# ---------------- Load environment variables ----------------
 load_dotenv()
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 INDEX_NAME = "nepal-chatbot"
-PDF_FOLDER = "pdfs"  # Change if your PDFs are in a different folder
+PDF_FOLDER = "pdfs"  # Folder containing your PDFs
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
-EMBEDDING_DIMENSION = 768  # all-mpnet-base-v2
+EMBEDDING_DIMENSION = 768  # for all-mpnet-base-v2
 
+# ---------------- Document Loader Class ----------------
 class DocumentLoader:
     def __init__(self):
         print("🔧 Initializing Document Loader...")
@@ -36,10 +37,27 @@ class DocumentLoader:
             separators=["\n\n", "\n", "। ", "।", ".", "!", "?", ",", " "]
         )
 
-        print("✅ Document Loader initialized successfully!")
+        # Delete old index automatically if exists
+        if INDEX_NAME in self.pc.list_indexes().names():
+            print(f"🗑️ Deleting old index: {INDEX_NAME}")
+            self.pc.delete_index(INDEX_NAME)
+            time.sleep(5)
 
+        # Create new index
+        print(f"🆕 Creating new index: {INDEX_NAME}")
+        self.pc.create_index(
+            name=INDEX_NAME,
+            dimension=EMBEDDING_DIMENSION,
+            metric='cosine',
+            spec=ServerlessSpec(cloud='aws', region='us-east-1')
+        )
+        time.sleep(10)  # wait for index to be ready
+        self.index = self.pc.Index(INDEX_NAME)
+        print(f"✅ Index {INDEX_NAME} ready")
+        print("✅ Document Loader initialized successfully!\n")
+
+    # ---------------- Extract text ----------------
     def extract_text_from_pdf(self, pdf_path):
-        """Extract text from a PDF file"""
         print(f"📄 Extracting text from: {os.path.basename(pdf_path)}")
         try:
             with pdfplumber.open(pdf_path) as pdf:
@@ -56,8 +74,8 @@ class DocumentLoader:
             print(f"  ❌ Error extracting from {pdf_path}: {str(e)}")
             return ""
 
+    # ---------------- Chunk text ----------------
     def chunk_text(self, text, document_name):
-        """Split text into smaller chunks"""
         print(f"✂️ Chunking text from {document_name}...")
         chunks = self.text_splitter.split_text(text)
         chunk_objects = []
@@ -74,8 +92,8 @@ class DocumentLoader:
         print(f"  ✅ Created {len(chunk_objects)} chunks")
         return chunk_objects
 
+    # ---------------- Generate embeddings ----------------
     def generate_embeddings(self, texts):
-        """Generate embeddings for text chunks"""
         print(f"🧠 Generating embeddings for {len(texts)} chunks...")
         try:
             embeddings = self.embedding_model.encode(
@@ -89,32 +107,9 @@ class DocumentLoader:
             print(f"  ❌ Error generating embeddings: {str(e)}")
             return []
 
-    def create_pinecone_index(self):
-        """Create Pinecone index if it doesn't exist"""
-        print("🔍 Checking Pinecone index...")
-        if INDEX_NAME in self.pc.list_indexes().names():
-            print(f"🗑️ Deleting old index: {INDEX_NAME}")
-            self.pc.delete_index(INDEX_NAME)
-            time.sleep(5)
-
-        print(f"🆕 Creating new index: {INDEX_NAME}")
-        self.pc.create_index(
-            name=INDEX_NAME,
-            dimension=EMBEDDING_DIMENSION,
-            metric='cosine',
-            spec=ServerlessSpec(cloud='aws', region='us-east-1')
-        )
-        time.sleep(10)  # wait for index to be ready
-        self.index = self.pc.Index(INDEX_NAME)
-        print(f"✅ Index {INDEX_NAME} ready")
-        return self.index
-
+    # ---------------- Upload to Pinecone ----------------
     def upload_to_pinecone(self, chunks, embeddings):
-        """Upload chunks and embeddings to Pinecone"""
         print("📤 Uploading to Pinecone...")
-        if not self.index:
-            self.create_pinecone_index()
-
         vectors = []
         for chunk, embedding in zip(chunks, embeddings):
             vectors.append({
@@ -134,8 +129,8 @@ class DocumentLoader:
             print(f"  📤 Uploaded batch {i//batch_size + 1}/{(len(vectors)-1)//batch_size + 1}")
         print(f"✅ Successfully uploaded {len(vectors)} vectors!")
 
+    # ---------------- Process all PDFs ----------------
     def process_all_pdfs(self):
-        """Process all PDFs in the PDF folder"""
         print("🚀 Starting PDF processing...")
         if not os.path.exists(PDF_FOLDER):
             print(f"❌ PDF folder not found: {PDF_FOLDER}")
