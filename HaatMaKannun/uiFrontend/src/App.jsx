@@ -7,6 +7,7 @@ import SiteHeader from "./Components/Layout/SiteHeader";
 import Lawyers from "./Pages/Lawyers.jsx"
 import Resources from "./Pages/Resources";
 import Community from "./Pages/Community.jsx";
+import Forum from "./Pages/Forum.jsx"
 
 
 
@@ -23,6 +24,7 @@ const App = () => (
             <Route path="/Lawyers" element={<Lawyers />} />
             <Route path="/Resources" element={<Resources />} />
             <Route path="/Community" element={<Community />} />
+            <Route path="/Forum" element={<Forum />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

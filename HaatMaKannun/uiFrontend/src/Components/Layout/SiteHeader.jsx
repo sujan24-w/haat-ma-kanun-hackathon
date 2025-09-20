@@ -19,6 +19,7 @@ export default function SiteHeader() {
         { to: "/Lawyers", label: "Lawyers" },
         { to: "/Resources", label: "Resources" },
         { to: "/Community", label: "Community" },
+        { to: "/Forum", label: "Forum" }
       ].map((item) => (
         <NavLink
           key={item.to}

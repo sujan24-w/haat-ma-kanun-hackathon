@@ -1,16 +1,18 @@
 import { FormEvent, useState } from "react";
-
+import Result from "../Components/Layout/Reasult";
 export default function Index() {
   const [question, setQuestion] = useState("");
-const [fileName, setFileName] = useState(null);
+const [submitted, setSubmitted] = useState(false);
 
   const onSubmit = (e) => {
     e.preventDefault();
     // Handle submission: send question and optional file via API when connected
-    alert("Submitted! We'll process your query shortly.");
+    setSubmitted(true);
   };
 
   return (
+
+    <>
     <div className="mx-auto max-w-6xl">
       {/* Intro header card */}
       <div
@@ -78,5 +80,13 @@ const [fileName, setFileName] = useState(null);
         </div>
       </section>
     </div>
+
+   
+
+
+
+ {submitted && <Result question={question} />}
+
+    </>
   );
 }
