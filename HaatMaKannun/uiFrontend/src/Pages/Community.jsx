@@ -3,7 +3,7 @@ import { AuthContext } from "../context/AuthContext.jsx";
 import AuthModal from "../Components/AuthModal";
 
 export default function Community() {
-  const { user } = useContext(AuthContext);
+  const { user,logout } = useContext(AuthContext);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [commentInputs, setCommentInputs] = useState({});
@@ -46,6 +46,22 @@ export default function Community() {
 
   return (
     <div className="flex flex-col h-screen bg-gray-100">
+        <header className="p-4 bg-white shadow font-bold text-lg flex justify-between items-center">
+        <span>Community Chat</span>
+        {user ? (
+          <div className="flex gap-3 items-center">
+            <span className="text-sm">
+              {user.username} ({user.role})
+            </span>
+            <button
+              onClick={logout}
+              className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
+            >
+              Logout
+            </button>
+          </div>
+        ) : null}
+      </header>
       <header className="p-4 bg-white shadow font-bold text-lg text-center">
         Community Chat
       </header>

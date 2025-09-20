@@ -1,8 +1,12 @@
 import express from "express";
-import { getAllLawyers } from "../controllers/lawyerController.js";
+import { getLawyers, addLawyer } from "../controllers/lawyerController.js";
 
 const router = express.Router();
 
-router.get("/", getAllLawyers);
+// Get all lawyers
+router.get("/", getLawyers);
+
+// Add a new lawyer
+router.post("/", addLawyer);
 
 export default router;
