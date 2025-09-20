@@ -7,10 +7,10 @@ export default function AuthModal({ onClose }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+ const [role, setRole] = useState("user");
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim() || !password.trim() || (isRegister && !username.trim())) return;
+    if (!email.trim() || !password.trim() || (isRegister && !username.trim()|| !role)) return;
 
     const endpoint = isRegister ? "register" : "login";
 
@@ -18,20 +18,23 @@ export default function AuthModal({ onClose }) {
       const res = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password }),
+        body: JSON.stringify({ username, email, password,role }),
       });
       const data = await res.json();
 
-      if (data.user) {
-        setUser(data.user);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        onClose();
-      } else alert(data.error || data.message);
-    } catch (err) {
-      console.log(err);
-      alert("Something went wrong");
+       if (data.user) {
+      setUser(data.user);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      alert(data.message); // shows success or waiting approval
+      onClose();
+    } else {
+      alert(data.error || data.msg || data.message);
     }
-  };
+  } catch (err) {
+    console.log(err);
+    alert("Something went wrong");
+  }
+};
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
@@ -47,7 +50,7 @@ export default function AuthModal({ onClose }) {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            />   
           )}
           <input
             type="email"
@@ -63,6 +66,18 @@ export default function AuthModal({ onClose }) {
             onChange={(e) => setPassword(e.target.value)}
             className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
+     {isRegister && (
+    <select
+      value={role}
+      onChange={(e) => setRole(e.target.value)}
+      className="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+      <option value="user">User</option>
+      <option value="lawyer">Lawyer</option>
+    </select>
+  )}
+        
+
           <button
             type="submit"
             className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"

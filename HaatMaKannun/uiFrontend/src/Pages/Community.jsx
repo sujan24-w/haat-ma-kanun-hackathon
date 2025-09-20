@@ -3,7 +3,7 @@ import { AuthContext } from "../context/AuthContext.jsx";
 import AuthModal from "../Components/AuthModal";
 
 export default function Community() {
-  const { user,logout } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [commentInputs, setCommentInputs] = useState({});
@@ -16,7 +16,14 @@ export default function Community() {
 
     setMessages([
       ...messages,
-      { id: Date.now(), author: user.username, content: input, comments: [] },
+      {
+        id: Date.now(),
+        author: user.username,
+        role: user.role,
+        approved: user.approved,
+        content: input,
+        comments: [],
+      },
     ]);
     setInput("");
   };
@@ -35,7 +42,13 @@ export default function Community() {
               ...post,
               comments: [
                 ...post.comments,
-                { id: Date.now(), author: user.username, content: comment },
+                {
+                  id: Date.now(),
+                  author: user.username,
+                  role: user.role,
+                  approved: user.approved,
+                  content: comment,
+                },
               ],
             }
           : post
@@ -46,12 +59,13 @@ export default function Community() {
 
   return (
     <div className="flex flex-col h-screen bg-gray-100">
-        <header className="p-4 bg-white shadow font-bold text-lg flex justify-between items-center">
+      <header className="p-4 bg-white shadow font-bold text-lg flex justify-between items-center">
         <span>Community Chat</span>
         {user ? (
           <div className="flex gap-3 items-center">
             <span className="text-sm">
-              {user.username} ({user.role})
+              {user.username} ({user.role}
+              {user.role === "lawyer" && !user.approved ? " - Pending" : ""})
             </span>
             <button
               onClick={logout}
@@ -61,9 +75,6 @@ export default function Community() {
             </button>
           </div>
         ) : null}
-      </header>
-      <header className="p-4 bg-white shadow font-bold text-lg text-center">
-        Community Chat
       </header>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -81,7 +92,10 @@ export default function Community() {
                   : "bg-white text-gray-800 rounded-bl-none"
               }`}
             >
-              <p className="text-sm font-semibold">{msg.author}</p>
+              <p className="text-sm font-semibold">
+                {msg.author} ({msg.role}
+                {msg.role === "lawyer" && !msg.approved ? " - Pending" : ""})
+              </p>
               <p>{msg.content}</p>
 
               {msg.comments?.length > 0 && (
@@ -91,7 +105,11 @@ export default function Community() {
                       key={c.id}
                       className="bg-gray-200 text-gray-800 p-2 rounded-lg text-sm"
                     >
-                      <span className="font-medium">{c.author}:</span> {c.content}
+                      <span className="font-medium">
+                        {c.author} ({c.role}
+                        {c.role === "lawyer" && !c.approved ? " - Pending" : ""}):
+                      </span>{" "}
+                      {c.content}
                     </div>
                   ))}
                 </div>

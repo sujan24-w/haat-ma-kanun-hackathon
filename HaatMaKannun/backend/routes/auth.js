@@ -8,44 +8,56 @@ const router = express.Router();
 
 // Register
 router.post('/register', async (req, res) => {
-  const { username, password, role } = req.body;
+  const {email, username, password, role } = req.body;
+  console.log(email,username, password, role)
   try {
     const existingUser = await User.findOne({ username });
-    if (existingUser) return res.status(400).json({ msg: "User already exists" });
+    if (existingUser) return res.status(400).json({ error: "User already exists" });
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const isApproved = role === 'lawyer' ? false : true;
-    const newUser = new User({ username, password: hashedPassword, role, isApproved });
+    const newUser = new User({ username,email, password: hashedPassword, role, approved : isApproved });
     await newUser.save();
 
-    res.status(201).json({
-      msg: role === 'lawyer' ? "Registered. Waiting for admin approval" : "User registered successfully"
+     res.status(201).json({
+      user: { username: newUser.username, email: newUser.email, role: newUser.role, approved: newUser.approved },
+      message: role === 'lawyer' ? "Registered. Waiting for admin approval" : "User registered successfully"
     });
   } catch (err) {
-    res.status(500).json({ msg: err.message });
+    res.status(500).json({ error: "server error" });
   }
 });
 
 // Login
 router.post('/login', async (req, res) => {
-  const { username, password } = req.body;
+  const { email, password } = req.body;
   try {
-    const user = await User.findOne({ username });
-    if (!user) return res.status(400).json({ msg: "Invalid credentials" });
+    const user = await User.findOne({ email });
+    if (!user) return res.status(400).json({ error: "Invalid credentials: user not found" });
 
-    if (user.role === 'lawyer' && !user.isApproved) 
-      return res.status(403).json({ msg: "Lawyer registration pending admin approval" });
+    if (user.role === 'lawyer' && !user.approved) 
+      return res.status(403).json({ error: "Lawyer registration pending admin approval" });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ msg: "Invalid credentials" });
+    if (!isMatch) return res.status(400).json({ error: "Invalid credentials" });
 
     const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1d' });
 
-    res.json({ token, username: user.username, role: user.role });
+   res.json({
+      user: {
+        username: user.username,
+        email: user.email,
+        role: user.role,
+        approved: user.approved,
+      },
+      token,
+      message: "Login successful",
+    });
   } catch (err) {
-    res.status(500).json({ msg: err.message });
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
   }
 });
 
@@ -57,7 +69,7 @@ router.get('/pending-lawyers', adminAuth, async (req, res) => {
 
 router.post('/approve-lawyer/:id', adminAuth, async (req, res) => {
   await User.findByIdAndUpdate(req.params.id, { isApproved: true });
-  res.json({ msg: "Lawyer approved successfully" });
+  res.json({ message: "Lawyer approved successfully" });
 });
 
 export default router;
