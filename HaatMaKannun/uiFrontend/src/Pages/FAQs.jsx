@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import Footer from "../Components/Footer";
 
 export default function FAQs() {
@@ -124,8 +125,7 @@ export default function FAQs() {
         "Withholding another person’s citizenship is illegal. Offenders can face up to 1 year imprisonment or fines under the Citizenship Act and Penal Code 2074.",
     },
   ];
-
-  const emergencyNumbers = [
+ const emergencyNumbers = [
     { label: "Police Emergency", number: "100" },
     { label: "Fire Brigade", number: "101" },
     { label: "Ambulance / Medical", number: "102" },
@@ -139,135 +139,164 @@ export default function FAQs() {
   ];
 
   const [openItem, setOpenItem] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(8); // show first 8 initially
+  const [showTopBtn, setShowTopBtn] = useState(false);
 
   const toggleItem = (id) => {
     setOpenItem(openItem === id ? null : id);
   };
 
+  // Scroll detection for Go to Top button
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 300) setShowTopBtn(true);
+      else setShowTopBtn(false);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const showMore = () => {
+    setVisibleCount((prev) => prev + 8);
+  };
+
   return (
     <>
-    <section className="bg-[#F7F7F7] min-h-screen py-10">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        {/* Full-width Title */}
-        <div className="w-full text-center mb-8">
-          <h2
-            className="text-3xl font-bold md:text-4xl lg:text-5xl"
-            style={{ color: "#0A2342", fontFamily: "'Playfair Display', serif" }}
-          >
-            Frequently Asked Questions on Nepali Laws
-          </h2>
-          <p className="text-gray-600 mt-4 font-sans text-lg">
-            Find answers to some of the most common legal questions citizens often ask in Nepal.
-          </p>
-        </div>
-
-        {/* Two-column layout */}
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* FAQ Section - 70% */}
-          <div className="w-full md:w-[70%]">
-            <div
-              className="w-full rounded-2xl border px-6 py-4 shadow-lg"
-              style={{
-                background: "#e6f0fa", // light blue
-                borderColor: "#b6d4f5",
-              }}
+      <section className="bg-[#F7F7F7] min-h-screen py-10">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          {/* Full-width Title */}
+          <div className="w-full text-center mb-8">
+            <h2
+              className="text-3xl font-bold md:text-4xl lg:text-5xl"
+              style={{ color: "#0A2342", fontFamily: "'Playfair Display', serif" }}
             >
-              {faqItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="border-b border-dashed py-3 last:border-none transition-all"
-                  style={{ borderColor: "#b6d4f5" }}
-                >
-                  <button
-                    className="flex w-full items-center justify-between text-left text-base font-semibold text-[#0A2342] hover:text-[#1D6F42] cursor-pointer focus:outline-none font-sans"
-                    onClick={() => toggleItem(item.id)}
-                    aria-expanded={openItem === item.id}
-                  >
-                    <span>{item.question}</span>
-                    <span className="ml-2 text-2xl font-bold text-[#C5A25D]">
-                      {openItem === item.id ? "−" : "+"}
-                    </span>
-                  </button>
-
-                  {openItem === item.id && (
-                    <div className="mt-3 rounded-lg bg-white px-4 py-3 text-base text-[#222222] shadow-inner whitespace-pre-line border border-blue-100 font-sans">
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <p className="text-gray-500 mt-6 px-6 text-center font-sans">
-              Can't find what you're looking for? Contact a{" "}
-              <a href="#" className="text-[#1D6F42] font-medium hover:underline">
-                legal aid service
-              </a>{" "}
-              or visit the{" "}
-              <a
-                href="https://www.lawcommission.gov.np"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#C5A25D] font-medium hover:underline"
-              >
-                Nepal Law Commission
-              </a>{" "}
-              website.
+              Frequently Asked Questions on Nepali Laws
+            </h2>
+            <p className="text-gray-600 mt-4 font-sans text-lg">
+              Find answers to some of the most common legal questions citizens often ask in Nepal.
             </p>
           </div>
 
-          {/* Emergency Numbers Section - 30% */}
-          <div className="w-full md:w-[30%]">
-            <div
-              className="rounded-2xl shadow-lg p-6 mb-6"
-              style={{
-                background: "#ffe5e5", // light red
-                color: "#b1001a",
-              }}
-            >
-              <h3
-                className="text-2xl font-bold mb-4 text-center"
-                style={{ color: "#b1001a", fontFamily: "'Playfair Display', serif" }}
+          {/* Two-column layout */}
+          <div className="flex flex-col md:flex-row gap-8">
+            {/* FAQ Section - 70% */}
+            <div className="w-full md:w-[70%]">
+              <div
+                className="w-full rounded-2xl border px-6 py-4 shadow-lg"
+                style={{
+                  background: "#e6f0fa",
+                  borderColor: "#b6d4f5",
+                }}
               >
-                Emergency Numbers
-              </h3>
-              <div className="flex flex-col gap-3">
-                {emergencyNumbers.map((item) => (
+                {faqItems.slice(0, visibleCount).map((item) => (
                   <div
-                    key={item.label}
-                    className="flex items-center justify-between bg-white/40 rounded-lg px-3 py-2"
+                    key={item.id}
+                    className="border-b border-dashed py-3 last:border-none transition-all"
+                    style={{ borderColor: "#b6d4f5" }}
                   >
-                    <span className="font-medium text-sm">{item.label}</span>
-                    <a
-                      href={`tel:${item.number.replace(/-/g, "")}`}
-                      className="ml-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white text-red-700 font-semibold shadow hover:bg-gray-100 transition text-sm"
-                      style={{ minWidth: 60, justifyContent: "center" }}
+                    <button
+                      className="flex w-full items-center justify-between text-left text-base font-semibold text-[#0A2342] hover:text-[#1D6F42] cursor-pointer focus:outline-none font-sans"
+                      onClick={() => toggleItem(item.id)}
+                      aria-expanded={openItem === item.id}
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm12-12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zm0 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-                        />
-                      </svg>
-                      Call
-                    </a>
+                      <span>{item.question}</span>
+                      <span className="ml-2 text-2xl font-bold text-[#C5A25D]">
+                        {openItem === item.id ? "−" : "+"}
+                      </span>
+                    </button>
+
+                    {openItem === item.id && (
+                      <div className="mt-3 rounded-lg bg-white px-4 py-3 text-base text-[#222222] shadow-inner whitespace-pre-line border border-blue-100 font-sans">
+                        {item.answer}
+                      </div>
+                    )}
                   </div>
                 ))}
+
+                {/* Show More button */}
+                {visibleCount < faqItems.length && (
+                  <div className="text-center mt-4">
+                    <button
+                      onClick={showMore}
+                      className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+                    >
+                      Show More
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-gray-500 mt-6 px-6 text-center font-sans">
+                Can't find what you're looking for? Contact a{" "}
+                <a href="#" className="text-[#1D6F42] font-medium hover:underline">
+                  legal aid service
+                </a>{" "}
+                or visit the{" "}
+                <a
+                  href="https://www.lawcommission.gov.np"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#C5A25D] font-medium hover:underline"
+                >
+                  Nepal Law Commission
+                </a>{" "}
+                website.
+              </p>
+            </div>
+
+            {/* Emergency Numbers Section - 30% */}
+            <div className="w-full md:w-[30%]">
+              <div
+                className="rounded-2xl shadow-lg p-6 mb-6"
+                style={{
+                  background: "#ffe5e5",
+                  color: "#b1001a",
+                }}
+              >
+                <h3
+                  className="text-2xl font-bold mb-4 text-center"
+                  style={{ color: "#b1001a", fontFamily: "'Playfair Display', serif" }}
+                >
+                  Emergency Numbers
+                </h3>
+                <div className="flex flex-col gap-3">
+                  {emergencyNumbers.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-between bg-white/40 rounded-lg px-3 py-2"
+                    >
+                      <span className="font-medium text-sm">{item.label}</span>
+                      <a
+                        href={`tel:${item.number.replace(/-/g, "")}`}
+                        className="ml-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white text-red-700 font-semibold shadow hover:bg-gray-100 transition text-sm"
+                        style={{ minWidth: 60, justifyContent: "center" }}
+                      >
+                        Call
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <Footer />
+      </section>
+
+      {/* Go to Top Button */}
+      {showTopBtn && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg hover:bg-blue-700 transition"
+        >
+          ↑ Top
+        </button>
+      )}
+
+      <Footer />
     </>
   );
 }

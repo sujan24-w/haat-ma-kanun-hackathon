@@ -1,5 +1,5 @@
 import React from "react";
-import {  Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 // Import all page components once
 import Index from "./Pages/Index";
@@ -11,11 +11,16 @@ import FAQs from "./Pages/FAQs";
 import NotFound from "./Pages/NotFound";
 import AboutUs from "./Pages/AboutUs";
 import SiteHeader from "./Components/Layout/SiteHeader";
+import Footer from "./Components/Footer";
 
 export default function App() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
   return (
-    <main className="container mx-auto px-4 py-8">
-        <SiteHeader />
+    <div className="min-h-screen flex flex-col">
+      <SiteHeader />
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/Community" element={<Community />} />
@@ -26,5 +31,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-  );
+      {!isHomePage && <Footer />}
+    </div>
+  );
 }

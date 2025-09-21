@@ -8,7 +8,7 @@ export default function Footer() {
     <>
       <footer className="bg-slate-900 text-white">
         {/* Main Footer Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Company Info */}
             <div className="sm:col-span-2 lg:col-span-1 space-y-4">
@@ -197,7 +197,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
               <p className="text-slate-400 text-sm">&copy; {currentYear} Hamro Adhikar. All rights reserved.</p>
               <p className="text-slate-500 text-xs">Made with ❤ for justice and legal accessibility</p>

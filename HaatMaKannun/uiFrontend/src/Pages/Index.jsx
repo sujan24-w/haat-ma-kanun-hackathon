@@ -34,14 +34,14 @@ export default function Index() {
   }, [history]);
 
   return (
-    <div className="h-screen w-full flex flex-col bg-[#F0F2F5] font-[Giga Sans]">
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-5 gap-4 p-4 overflow-hidden">
+    <div className="w-full flex flex-col bg-gradient-to-br from-[#F0F2F5] to-[#E8ECF1] font-[Giga Sans] min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)]">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[45%_55%] gap-[5%] p-4  max-w-[1220px] w-full mx-auto">
         
         {/* LEFT SIDE */}
-        <div className="flex flex-col gap-4 lg:col-span-2 overflow-hidden">
+        <div className="flex flex-col gap-4 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 max-w-[720px] w-full" >
           
           {/* Welcome Card */}
-          <div className="rounded-xl bg-gradient-to-br from-[#1A2E4B] to-[#1E3A8A] p-5 text-white shadow-md">
+          <div className="rounded-xl bg-gradient-to-br from-[#1A2E4B] to-[#1E3A8A] px-8 py-8 text-white shadow-xl hover:shadow-2xl transition-shadow duration-300 min-h-[310px] max-w-[700px] flex flex-col  w-full">
             <h1
               className="text-lg md:text-2xl font-bold tracking-tight"
               style={{ fontFamily: "'Playfair Display', serif" }}
@@ -49,12 +49,12 @@ export default function Index() {
               Hamro Adhikar Portal
             </h1>
             <h2
-              className="text-lg md:text-xl font-bold mb-2"
+              className="text-lg md:text-xl font-bold mt-4 mb-2"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               Welcome
             </h2>
-            <p className="text-[#D4AF37] text-sm font-semibold">
+            <p className="text-[#D4AF37] text-sm font-semibold pt-6">
               Clear, reliable legal assistance at your fingertips.
             </p>
             <p className="mt-2 text-gray-200 text-xs leading-relaxed">
@@ -67,7 +67,7 @@ export default function Index() {
           </div>
 
           {/* Emergency Numbers */}
-          <div className="rounded-xl bg-white p-4 shadow-md border border-gray-200 flex flex-col h-72">
+          <div className="w-full rounded-xl bg-white p-4 shadow-xl border border-gray-200 flex flex-col h-72 hover:shadow-2xl transition-shadow duration-300">
             <h3 className="text-base md:text-lg font-bold mb-3 text-center text-[#1A2E4B]">
               Emergency Helplines
             </h3>
@@ -90,11 +90,11 @@ export default function Index() {
                 </div>
               ))}
             </div>
-          </div>
+          </div> 
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="lg:col-span-3 flex flex-col bg-white rounded-xl shadow-md overflow-hidden">
+        <div className="flex flex-col bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300">
           
           {/* Conversation / Results */}
           <div className="flex-1 overflow-y-auto p-3 md:p-4">
@@ -124,6 +124,7 @@ export default function Index() {
             className="p-3 md:p-4 border-t border-gray-200 flex gap-2"
           >
             <textarea
+              rows={1}
               className="flex-1 min-h-[40px] max-h-32 resize-y rounded-lg bg-gray-100 px-3 py-2 text-sm md:text-base shadow-sm border border-gray-300 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none"
               placeholder="Type your legal question..."
               value={inputValue}
@@ -139,7 +140,7 @@ export default function Index() {
             <button
               type="submit"
               disabled={!inputValue.trim()}
-              className="rounded-full bg-[#1A2E4B] px-4 py-2 text-white font-semibold shadow hover:bg-[#12243B] disabled:opacity-50"
+              className="rounded-full bg-gradient-to-r from-[#1A2E4B] to-[#1E3A8A] px-4 py-2 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:hover:scale-100"
             >
               ➤
             </button>
