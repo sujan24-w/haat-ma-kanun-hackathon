@@ -296,7 +296,7 @@ export default function FAQs() {
         </button>
       )}
 
-      <Footer />
+      
     </>
   );
 }

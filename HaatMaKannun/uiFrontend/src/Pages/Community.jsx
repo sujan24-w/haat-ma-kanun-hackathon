@@ -116,8 +116,8 @@ export default function Community() {
   return (
     <div className="flex flex-col h-screen bg-gray-100">
       {/* Header */}
-      <header className="p-4 bg-white shadow font-bold text-lg flex justify-between items-center">
-        <span>Community Chat Demo</span>
+      <header className="p-4 bg-white shadow  font-bold text-lg flex justify-between items-center">
+        <span>Community Chat </span>
         {user ? (
           <div className="flex gap-3 items-center">
             <span>{user.username} ({user.role})</span>

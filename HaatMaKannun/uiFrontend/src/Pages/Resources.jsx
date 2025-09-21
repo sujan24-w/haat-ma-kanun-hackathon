@@ -408,7 +408,7 @@ export default function Resources() {
         </div>
       </div>
     </section>
-  <Footer />
+
    </>
   );
 }
